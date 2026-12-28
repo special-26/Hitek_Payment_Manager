@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dc2626">
+  <title>You're Offline | Hitek Payments</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+      text-align: center;
+    }
+    .card {
+      max-width: 380px;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+    .icon { font-size: 48px; }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: #dc2626;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">📡</div>
+    <h1>You're Offline</h1>
+    <p>
+      Internet connection is unavailable.
+      Please reconnect to access service records
+      and payment information.
+    </p>
+    <button onclick="window.location.reload()">
+      Try Again
+    </button>
+  </main>
+</body>
+</html>

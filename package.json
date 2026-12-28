@@ -1,0 +1,23 @@
+{
+  "name": "PaymentReminder",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxtjs/supabase": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vite-pwa/nuxt": "^2.0.5",
+    "daisyui": "^5.8.3",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  }
+}
