@@ -12,6 +12,7 @@ import {
   Monitor,
   Sun,
   Moon,
+  Download,
 } from 'lucide-vue-next'
 
 
@@ -19,6 +20,19 @@ const route = useRoute()
 const { logout } = useAuth()
 
 const { preference, setTheme } = useAppTheme()
+
+const pwa = useNuxtApp().$pwa
+
+const canInstallApp = computed(() => {
+  return Boolean(
+    pwa?.showInstallPrompt?.value &&
+    !pwa?.isPWAInstalled?.value
+  )
+})
+
+const installApp = async () => {
+  await pwa?.install?.()
+}
 
 const themeIcon = computed(() => {
   if (preference.value === 'light') return Sun
@@ -126,6 +140,15 @@ const pageTitle = computed(() => {
               Payment Management System
             </p>
           </div>
+
+          <button
+            v-if="canInstallApp"
+            @click="installApp"
+            class="mt-3 w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-content px-4 py-3 text-sm font-semibold shadow-sm hover:opacity-90 transition"
+          >
+            <Download :size="18" />
+            Install Hitek App
+          </button>
 
           <div class="flex-none flex items-center gap-2">
             <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-base-200 text-base-content/70">

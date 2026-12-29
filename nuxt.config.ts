@@ -38,6 +38,9 @@ export default defineNuxtConfig({
     }
   },
   pwa: {
+    client: {
+      installPrompt: true,
+    },
     registerType: 'autoUpdate',
     manifest: {
       name: 'Hitek Payment Manager',
