@@ -1,8 +1,6 @@
 <script setup>
   useAppTheme()
   const { $pwa } = useNuxtApp()
-
-  console.log('PWA status:', $pwa)
 </script>
 
 <template>

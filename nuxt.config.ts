@@ -66,14 +66,14 @@ export default defineNuxtConfig({
       screenshots: [
         {
           src: '/screenshots/pwa-desktop.png',
-          sizes: '1280x720',
+          sizes: '1280x604',
           type: 'image/png',
           form_factor: 'wide',
           label: 'Hitek Payment Manager desktop dashboard',
         },
         {
           src: '/screenshots/pwa-mobile.png',
-          sizes: '390x844',
+          sizes: '299x585',
           type: 'image/png',
           label: 'Hitek Payment Manager mobile dashboard',
         },

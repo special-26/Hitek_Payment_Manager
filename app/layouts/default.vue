@@ -25,8 +25,8 @@ const pwa = useNuxtApp().$pwa
 
 const canInstallApp = computed(() => {
   return Boolean(
-    pwa?.showInstallPrompt?.value &&
-    !pwa?.isPWAInstalled?.value
+    pwa?.showInstallPrompt &&
+    !pwa?.isPWAInstalled
   )
 })
 
@@ -132,19 +132,19 @@ const pageTitle = computed(() => {
 
         <!-- Sidebar Footer -->
         <div class="mt-auto p-5">
-          <div class="rounded-2xl bg-base-200 p-4 border border-base-300">
+          <!-- <div class="rounded-2xl bg-base-200 p-4 border border-base-300">
             <p class="text-sm font-bold text-base-content">
               Hitek Automobiles
             </p>
             <p class="text-xs text-base-content/60 mt-1">
               Payment Management System
             </p>
-          </div>
+          </div> -->
 
           <button
             v-if="canInstallApp"
             @click="installApp"
-            class="mt-3 w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-content px-4 py-3 text-sm font-semibold shadow-sm hover:opacity-90 transition"
+            class="my-3 w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-content px-4 py-3 text-sm font-semibold shadow-sm hover:opacity-90 transition"
           >
             <Download :size="18" />
             Install Hitek App
@@ -206,6 +206,16 @@ const pageTitle = computed(() => {
 
           <!-- Mobile Header Controls -->
           <div class="flex lg:hidden items-center gap-2">
+            <!-- App Install Button -->
+            <button
+              v-if="canInstallApp"
+              @click="installApp"
+              class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-primary-content"
+              aria-label="Install Hitek Payments"
+            >
+              <Download :size="19" />
+            </button>
+
             <div class="flex items-center gap-1 rounded-xl border border-base-300 bg-base-100 px-2">
               <component
                 :is="themeIcon"
