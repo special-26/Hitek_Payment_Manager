@@ -109,20 +109,20 @@
     </div>
 
     <!-- Summary Card Grid -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
       <div
         v-for="card in summaryCards"
         :key="card.title"
-        class="card border border-base-300 bg-base-100 shadow-sm"
+        class="card border border-base-300/70 bg-base-100/80 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       >
-        <div class="card-body gap-3">
+        <div class="card-body gap-2 p-3 sm:p-5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-medium text-base-content/60">
               {{ card.title }}
             </h2>
 
             <span
-              class="flex h-10 w-10 items-center justify-center rounded-lg bg-base-200 text-lg font-bold"
+              class="flex h-9 w-9 items-center justify-center rounded-xl bg-base-200 text-base font-bold"
               :class="card.color"
             >
               {{ card.icon }}
@@ -130,7 +130,9 @@
           </div>
 
           <div>
-            <p class="text-2xl font-bold">{{ card.amount }}</p>
+            <p class="text-xl font-bold tracking-tight sm:text-2xl">
+              {{ card.amount }}
+            </p>
             <p class="mt-1 text-xs text-base-content/50">
               {{ card.description }}
             </p>
@@ -329,8 +331,6 @@
 
       </div>
     </div>
-
-    
 
   </div>
 </template>

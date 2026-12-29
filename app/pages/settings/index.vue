@@ -337,11 +337,11 @@
 
     <div class="card border border-base-300 bg-base-100 shadow-sm">
       <div class="card-body">
-        <div class="flex flex-wrap gap-2">
+        <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             v-for="tab in tabs"
             :key="tab.value"
-            class="btn btn-sm"
+            class="btn btn-sm shrink-0"
             :class="activeTab === tab.value ? 'btn-primary' : 'btn-ghost'"
             @click="activeTab = tab.value"
           >

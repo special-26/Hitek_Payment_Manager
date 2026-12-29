@@ -212,56 +212,52 @@
   </div>
 
     <!-- Message Details PopUp -->
-    <div
-        v-if="selectedLog"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4"
-        @click.self="selectedLog = null"
-    >
-        <div class="modal-box max-w-2xl">
-            <h3 class="text-lg font-bold">Message Details</h3>
-
-            <div class="mt-4 space-y-3">
-            <div>
-                <p class="text-sm text-base-content/60">Recipient</p>
-                <p class="font-medium">{{ selectedLog.recipient_phone }}</p>
+    <div v-if="selectedLog" class="modal modal-open">
+        <div class="modal-box max-w-2xl p-0">
+            <div class="flex justify-between items-center p-3 bg-gray-100 border-b border-gray-200">
+                <h3 class="text-lg font-bold">Message Details</h3>
+                <button class="btn btn-circle text-red-600" @click="selectedLog = null">
+                    x
+                </button>
             </div>
 
-            <div>
-                <p class="text-sm text-base-content/60">Message Type</p>
-                <p class="font-medium">
-                {{ selectedLog.sms_type.replaceAll('_', ' ') }}
-                </p>
+            <div class="space-y-3 divide-y divide-gray-200  ">
+                <div class="p-3">
+                    <p class="text-sm text-base-content/60">Recipient</p>
+                    <p class="font-medium">{{ selectedLog.recipient_phone }}</p>
+                </div>
+
+                <div class="p-3">
+                    <p class="text-sm text-base-content/60">Message Type</p>
+                    <p class="font-medium">
+                    {{ selectedLog.sms_type.replaceAll('_', ' ') }}
+                    </p>
+                </div>
+
+                <div class="p-3">
+                    <p class="text-sm text-base-content/60">Status</p>
+                    <p class="font-medium">{{ selectedLog.status }}</p>
+                </div>
+
+                <div class="p-3">
+                    <p class="text-sm text-base-content/60">Full Message</p>
+                    <p class="whitespace-pre-wrap">{{ selectedLog.message }}</p>
+                </div>
+
+                <div v-if="selectedLog.failure_reason" class="p-3">
+                    <p class="text-sm text-base-content/60">Failure Reason</p>
+                    <p class="text-error">{{ selectedLog.failure_reason }}</p>
+                </div>
+
+                <div class="p-3">
+                    <p class="text-sm text-base-content/60">Created At</p>
+                    <p>{{ new Date(selectedLog.created_at).toLocaleString('en-IN') }}</p>
+                </div>
             </div>
 
-            <div>
-                <p class="text-sm text-base-content/60">Status</p>
-                <p class="font-medium">{{ selectedLog.status }}</p>
-            </div>
-
-            <div>
-                <p class="text-sm text-base-content/60">Full Message</p>
-                <p class="whitespace-pre-wrap">{{ selectedLog.message }}</p>
-            </div>
-
-            <div v-if="selectedLog.failure_reason">
-                <p class="text-sm text-base-content/60">Failure Reason</p>
-                <p class="text-error">{{ selectedLog.failure_reason }}</p>
-            </div>
-
-            <div>
-                <p class="text-sm text-base-content/60">Created At</p>
-                <p>{{ new Date(selectedLog.created_at).toLocaleString('en-IN') }}</p>
-            </div>
-            </div>
-
-            <div class="modal-action">
-            <button class="btn" @click="selectedLog = null">
-                Close
-            </button>
-            </div>
         </div>
 
-        <div class="modal-backdrop" @click="selectedLog = null"></div>
+        <div class="modal-backdrop bg-black/40"></div>
     </div>
     
 </template>
